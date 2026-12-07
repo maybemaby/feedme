@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import EditFeed from './edit-feed.svelte';
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import { deleteFeed, loadFeed } from './actions.remote';
 	import { page } from '$app/state';
 
@@ -14,7 +14,7 @@
 	{#if prev}
 		<a href={prev} class="text-sm">← Back</a>
 	{:else}
-		<a href={resolve('/feeds/manage')} class="text-sm">← Back to Manage Feeds</a>
+		<a href={resolve('feeds/manage')} class="text-sm">← Back to Manage Feeds</a>
 	{/if}
 
 	<h1 class="mt-4 text-2xl">{res.feed.name}</h1>
@@ -30,7 +30,7 @@
 		Warning: Deleting the feed will remove all feed items, including the favorited ones.
 	</p>
 	<form {...deleteFeed}>
-		<input type="hidden" name="slug" value={res.feed.slug} />
+		<input {...deleteFeed.fields.slug.as('hidden', res.feed.slug)} />
 		<Button
 			type="submit"
 			variant="destructive"

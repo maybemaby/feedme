@@ -1,6 +1,6 @@
 import { query, form, getRequestEvent } from '$app/server';
-import { getDb } from '$lib/server/db/db';
-import { feeds, type SelectFeed } from '$lib/server/db/sqlite-schema';
+import { getDb } from '#lib/server/db/db.js';
+import { feeds, type SelectFeed } from '#lib/server/db/sqlite-schema.js';
 import { error } from '@sveltejs/kit';
 import { and, eq, inArray } from 'drizzle-orm';
 import * as z from 'zod';

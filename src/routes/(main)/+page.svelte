@@ -1,10 +1,10 @@
 <script lang="ts">
-	import * as Pagination from '$lib/components/ui/pagination/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import * as Pagination from '#lib/components/ui/pagination/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import { goto } from '$app/navigation';
-	import FeedView from '$lib/components/feed-view.svelte';
+	import FeedView from '#lib/components/feed-view.svelte';
 	import { PersistedState } from 'runed';
-	import { getFeedItems } from '$lib/feeds/feed-items.remote.js';
+	import { getFeedItems } from '#lib/feeds/feed-items.remote.js';
 	import { page } from '$app/state';
 
 	let currentPage = $derived.by(() => {

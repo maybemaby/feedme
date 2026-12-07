@@ -1,11 +1,11 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getDb } from '$lib/server/db/db';
-import { feeds } from '$lib/server/db/sqlite-schema';
+import { getDb } from '#lib/server/db/db.js';
+import { feeds } from '#lib/server/db/sqlite-schema.js';
 import { and, eq, inArray, isNull, lte, or } from 'drizzle-orm';
-import { getFeedContent, parseFeedContent } from '$lib/server/feeds';
+import { getFeedContent, parseFeedContent } from '#lib/server/feeds.js';
 import type { Ok } from 'neverthrow';
-import type { OKResult } from '$lib/utils';
+import type { OKResult } from '#lib/utils.js';
 
 export const POST: RequestHandler = async (event) => {
 	const userId = event.locals.session?.user.id;

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import FeedLink from '$lib/components/feed-link.svelte';
-	import { getReadLaterItems } from '$lib/feeds/feed-items.remote';
+	import FeedLink from '#lib/components/feed-link.svelte';
+	import { getReadLaterItems } from '#lib/feeds/feed-items.remote.js';
 </script>
 
 <div>

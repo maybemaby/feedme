@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getReadLaterStatus, toggleReadLater } from '$lib/feeds/feed-items.remote';
-	import type { FeedItem } from '$lib/server/db/sqlite-schema';
+	import { getReadLaterStatus, toggleReadLater } from '#lib/feeds/feed-items.remote.js';
+	import type { FeedItem } from '#lib/server/db/sqlite-schema.js';
 	import ReadLater from './read-later.svelte';
 
 	let {

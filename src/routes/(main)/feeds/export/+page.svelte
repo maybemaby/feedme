@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { SvelteSet } from 'svelte/reactivity';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import { exportFeeds, importFeeds } from './export.remote';
-	import { getUserFeeds } from '$lib/feeds/feeds.remote';
+	import { getUserFeeds } from '#lib/feeds/feeds.remote.js';
 
 	let feeds = $state(await getUserFeeds());
 	let selectedFeedIds = new SvelteSet<string>();

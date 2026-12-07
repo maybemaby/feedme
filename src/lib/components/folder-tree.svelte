@@ -18,7 +18,7 @@
 	import { toast } from 'svelte-sonner';
 	import * as Dropdown from './ui/dropdown-menu/index';
 	import AddFolder from './add-folder.svelte';
-	import { deleteFolder, updateFolder } from '$lib/folders.remote';
+	import { deleteFolder, updateFolder } from '#lib/folders.remote.js';
 	import { Input } from './ui/input';
 	import { invalidate } from '$app/navigation';
 

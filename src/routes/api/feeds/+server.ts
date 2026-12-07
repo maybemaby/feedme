@@ -1,11 +1,11 @@
 import { flattenError, z } from 'zod';
 import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
-import { getFeedContent, parseFeedContent } from '$lib/server/feeds';
-import { getDb } from '$lib/server/db/db';
-import { feeds, type InsertFeedItem } from '$lib/server/db/sqlite-schema';
+import { getFeedContent, parseFeedContent } from '#lib/server/feeds.js';
+import { getDb } from '#lib/server/db/db.js';
+import { feeds, type InsertFeedItem } from '#lib/server/db/sqlite-schema.js';
 import { randomUUID } from 'node:crypto';
-import { slugify } from '$lib/utils';
+import { slugify } from '#lib/utils.js';
 import { eq } from 'drizzle-orm';
 
 const addFeedSchema = z.object({

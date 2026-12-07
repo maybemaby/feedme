@@ -1,10 +1,10 @@
 import { redirect } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';
-import { getDb } from '$lib/server/db/db';
-import { feeds, folder } from '$lib/server/db/sqlite-schema';
+import { getDb } from '#lib/server/db/db.js';
+import { feeds, folder } from '#lib/server/db/sqlite-schema.js';
 import { asc, eq, or } from 'drizzle-orm';
-import type { FolderTreeNode } from '$lib/components/folder-tree.svelte';
-import { addChildAtPath } from '$lib/folderTree';
+import type { FolderTreeNode } from '#lib/components/folder-tree.svelte';
+import { addChildAtPath } from '#lib/folderTree.js';
 
 function findRootFolder(
 	folderNodes: Map<number | string, FolderTreeNode>,

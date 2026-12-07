@@ -1,11 +1,10 @@
-import { sequence } from '@sveltejs/kit/hooks';
+import { sequence, type Handle, type HandleServerError } from '@sveltejs/kit/hooks';
 import { defaultLogConfig, vitalHooks } from 'vital-kit/hooks';
 import { pino } from 'pino';
-import type { Handle, HandleServerError } from '@sveltejs/kit';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
-import { auth } from '$lib/server/auth';
-import { building } from '$app/environment';
-import { feedItemService, feedService } from '$lib/feeds/queries';
+import { auth } from '#lib/server/auth.js';
+import { building } from '$app/env';
+import { feedItemService, feedService } from '#lib/feeds/queries.js';
 
 process.title = 'feedme';
 

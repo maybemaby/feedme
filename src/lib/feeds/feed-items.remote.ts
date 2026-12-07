@@ -2,7 +2,7 @@ import { command, getRequestEvent, query } from '$app/server';
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
 import { countFeedItemsBuilder, findFeedItemsBuilder } from './queries';
-import { getDb } from '$lib/server/db/db';
+import { getDb } from '#lib/server/db/db.js';
 
 const getFeedItemsParamSchema = z.object({
 	page: z.number().int().positive().optional()

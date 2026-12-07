@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
-	import { authClient } from '$lib/auth/client.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Popover from '$lib/components/ui/popover/index.js';
-	import * as Sheet from '$lib/components/ui/sheet/index.js';
-	import AppSearch from '$lib/components/search/command.svelte';
-	import AddFeed from '$lib/components/add-feed.svelte';
-	import Sidebar from '$lib/components/sidebar.svelte';
+	import { authClient } from '#lib/auth/client.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Popover from '#lib/components/ui/popover/index.js';
+	import * as Sheet from '#lib/components/ui/sheet/index.js';
+	import AppSearch from '#lib/components/search/command.svelte';
+	import AddFeed from '#lib/components/add-feed.svelte';
+	import Sidebar from '#lib/components/sidebar.svelte';
 	import PanelLeft from '@lucide/svelte/icons/panel-left';
 	import type { LayoutProps } from './$types';
 	import { SvelteDate } from 'svelte/reactivity';
