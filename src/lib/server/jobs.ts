@@ -4,8 +4,8 @@ import { feeds } from './db/sqlite-schema';
 import { Ok, ok } from 'neverthrow';
 import { getFeedContent, parseFeedContent } from './feeds';
 import type { Logger } from 'pino';
-import type { OKResult } from '$lib/utils';
-import type { FeedService } from '$lib/feeds/queries';
+import type { OKResult } from '#lib/utils.js';
+import type { FeedService } from '#lib/feeds/queries.js';
 
 export async function refreshFeedsForUser(
 	userId: string,

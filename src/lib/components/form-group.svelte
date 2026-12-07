@@ -1,9 +1,9 @@
 <script lang="ts">
+	import type { RemoteFormIssue } from '$app/server';
 	import type { Snippet } from 'svelte';
 	import type { ClassValue } from 'svelte/elements';
 	import { cn } from '../utils';
 	import type { FormFieldErrors } from '../hooks/forms.svelte';
-	import type { RemoteFormIssue } from '@sveltejs/kit';
 
 	let {
 		classname,

@@ -1,10 +1,10 @@
 import { drizzle } from 'drizzle-orm/libsql';
 import type { SQLiteSelect } from 'drizzle-orm/sqlite-core';
 import * as schema from './sqlite-schema';
-import { env } from '$env/dynamic/private';
+import { DATABASE_URL } from '$app/env/private';
 import type { Logger } from 'drizzle-orm';
 
-if (!env.DATABASE_URL) throw new Error('DATABASE_URL is not set');
+if (!DATABASE_URL) throw new Error('DATABASE_URL is not set');
 
 const logger: Logger = {
 	logQuery(query, params) {
@@ -19,9 +19,7 @@ function createDb() {
 	return drizzle({
 		schema,
 		logger: process.env.NODE_ENV === 'development' ? logger : false,
-		connection: {
-			url: env.DATABASE_URL
-		}
+		connection: { url: DATABASE_URL }
 	});
 }
 

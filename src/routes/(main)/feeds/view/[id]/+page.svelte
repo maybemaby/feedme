@@ -2,13 +2,13 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import Settings from '@lucide/svelte/icons/settings';
-	import FeedLink from '$lib/components/feed-link.svelte';
-	import Button from '$lib/components/ui/button/button.svelte';
-	import * as Pagination from '$lib/components/ui/pagination';
+	import FeedLink from '#lib/components/feed-link.svelte';
+	import Button from '#lib/components/ui/button/button.svelte';
+	import * as Pagination from '#lib/components/ui/pagination/index.js';
 	import type { PageProps } from './$types';
 	import { page } from '$app/state';
 
-	import { findFeedItemsWithCount } from '$lib/feeds/feeds.remote';
+	import { findFeedItemsWithCount } from '#lib/feeds/feeds.remote.js';
 
 	let pageNum = $derived(page.url.searchParams.get('p'));
 
@@ -27,7 +27,7 @@
 	let count = $derived(data[0].totalCount ? data[0].totalCount : 0);
 
 	const navigatePage = (page: number) => {
-		goto(resolve(`/feeds/view/${params.id}?p=${page}`));
+		goto(resolve(`feeds/view/${params.id}?p=${page}`));
 	};
 
 	const feedName = $derived(data[0]?.feedName);
@@ -36,7 +36,12 @@
 </script>
 
 {#snippet paginator(count: number)}
-	<Pagination.Root {count} perPage={20} page={pageParsed} onPageChange={navigatePage}>
+	<Pagination.Root
+		count={count}
+		perPage={20}
+		page={pageParsed}
+		onPageChange={navigatePage}
+	>
 		{#snippet children({ pages, currentPage })}
 			<Pagination.Content>
 				<Pagination.Item>
@@ -48,11 +53,7 @@
 							<Pagination.Ellipsis />
 						</Pagination.Item>
 					{:else}
-						<Pagination.Item>
-							<Pagination.Link {page} isActive={currentPage === page.value}>
-								{page.value}
-							</Pagination.Link>
-						</Pagination.Item>
+						<Pagination.Item><Pagination.Link page={page} isActive={currentPage === page.value}>{page.value}</Pagination.Link></Pagination.Item>
 					{/if}
 				{/each}
 				<Pagination.Item>
@@ -73,17 +74,13 @@
 	<Button
 		size="icon"
 		variant="outline"
-		href={resolve(
-			`/feeds/manage/${feedSlug}?prev=${encodeURIComponent(`/feeds/view/${params.id}`)}`
-		)}
-	>
-		<Settings />
-	</Button>
+		href={resolve(`feeds/manage/${feedSlug}?prev=${encodeURIComponent(`/feeds/view/${params.id}`)}`)}
+	><Settings /></Button>
 </div>
 
 <div class="py-4">
 	{#each data as item (item.id)}
-		<FeedLink {item} showFeedName={false} showPublishDate />
+		<FeedLink item={item} showFeedName={false} showPublishDate />
 	{:else}
 		<p>No items found for this feed.</p>
 	{/each}

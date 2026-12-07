@@ -7,7 +7,7 @@ import { randomUUID } from 'crypto';
 import { getDb } from '../server/db/db';
 import { eq } from 'drizzle-orm';
 import { feeds, type InsertFeedItem } from '../server/db/sqlite-schema';
-import { findFeedItemsSchema } from '$lib/schema';
+import { findFeedItemsSchema } from '#lib/schema.js';
 
 const addFeedSchema = z.object({
 	url: z.url()

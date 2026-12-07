@@ -4,7 +4,7 @@ import { type Logger } from 'pino';
 import { getDb } from '../db/db';
 import { feeds } from '../db/sqlite-schema';
 import { getFeedContent, parseFeedContent } from '../feeds';
-import type { FeedService } from '$lib/feeds/queries';
+import type { FeedService } from '#lib/feeds/queries.js';
 
 export async function refreshFeed(
 	feed: { id: string; url: string },

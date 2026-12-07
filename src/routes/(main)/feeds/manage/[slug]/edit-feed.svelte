@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { editFeed } from './actions.remote';
-	import FormGroup from '$lib/components/form-group.svelte';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import FolderSelect from '$lib/components/folder-select.svelte';
-	import { Button } from '$lib/components/ui/button';
+	import FormGroup from '#lib/components/form-group.svelte';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import FolderSelect from '#lib/components/folder-select.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
 
 	const { url, folderId } = editFeed.fields;
 
@@ -26,7 +26,7 @@
 </script>
 
 <form {...editFeed} class="flex flex-col gap-2">
-	<input type="hidden" name="slug" value={feedSlug} />
+	<input {...editFeed.fields.slug.as('hidden', feedSlug)} />
 	<FormGroup errors={url.issues()} field="url">
 		<Label for="url">Feed URL</Label>
 		<Input {...url.as('url')} />

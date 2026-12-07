@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { type ComponentProps } from 'svelte';
 	import * as Select from './ui/select';
-	import { getFolders } from '$lib/folders.remote';
+	import { getFolders } from '#lib/folders.remote.js';
 
 	let {
 		...rest

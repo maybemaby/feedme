@@ -1,4 +1,4 @@
-import { refreshFeed } from '$lib/server/jobs/refresh-feed';
+import { refreshFeed } from '#lib/server/jobs/refresh-feed.js';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async (event) => {

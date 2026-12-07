@@ -1,4 +1,4 @@
-import type { auth } from '$lib/server/auth';
+import type { auth } from '#lib/server/auth.js';
 
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
@@ -10,8 +10,8 @@ declare global {
 			logger: import('pino').Logger;
 			reqId: string;
 			services: {
-				feedItemService: import('$lib/feeds/queries').FeedItemService;
-				feedService: import('$lib/feeds/queries').FeedService;
+				feedItemService: import('#lib/feeds/queries.js').FeedItemService;
+				feedService: import('#lib/feeds/queries.js').FeedService;
 			};
 		}
 		// interface PageData {}

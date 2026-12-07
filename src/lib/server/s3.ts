@@ -1,6 +1,6 @@
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { BUCKET_URL, S3_ACCESS_KEY_ID, S3_ACCESS_KEY_SECRET } from '$env/static/private';
+import { BUCKET_URL, S3_ACCESS_KEY_ID, S3_ACCESS_KEY_SECRET } from '$app/env/private';
 
 export const s3Client = new S3Client({
 	region: 'auto',

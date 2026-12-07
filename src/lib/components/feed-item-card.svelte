@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { type FeedItem } from './feed-view.svelte';
 	import ReadLater from './read-later.svelte';
-	import { getReadLaterStatus, toggleReadLater } from '$lib/feeds/feed-items.remote';
+	import { getReadLaterStatus, toggleReadLater } from '#lib/feeds/feed-items.remote.js';
 
 	let { item }: { item: FeedItem } = $props();
 
@@ -21,11 +21,11 @@
 				{item.title}
 			</h2>
 		</a>
-		<div class="text-foreground/70 flex flex-col gap-2 text-sm hover:underline">
-			<a href={resolve(`/feeds/view/${item.feedId}`)}>
-				{item.feedName}
-			</a>
-		</div>
+
+		<div
+			class="text-foreground/70 flex flex-col gap-2 text-sm hover:underline"
+		><a href={resolve(`feeds/view/${item.feedId}`)}>{item.feedName}</a></div>
+
 		<div class="mt-2 flex items-center gap-4 text-sm">
 			<ReadLater itemId={item.id} isMarked={readLater} onToggle={toggleFn} />
 		</div>

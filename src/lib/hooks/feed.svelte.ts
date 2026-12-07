@@ -1,6 +1,6 @@
 import { resource, type Getter } from 'runed';
 import type { PostFeedResponse } from '../../routes/api/feeds/+server';
-import type { SelectFeed } from '$lib/server/db/sqlite-schema';
+import type { SelectFeed } from '#lib/server/db/sqlite-schema.js';
 import * as z from 'zod';
 
 export const editFeedSchema = z.object({

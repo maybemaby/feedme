@@ -8,7 +8,7 @@
 	import AddFolder from './add-folder.svelte';
 	import * as Collapsible from './ui/collapsible/index';
 	import { goto } from '$app/navigation';
-	import { getFolderTreeState } from '$lib/state/folderTree.svelte';
+	import { getFolderTreeState } from '#lib/state/folderTree.svelte.js';
 	import { resolve } from '$app/paths';
 
 	let { folderNodes }: { folderNodes?: FolderTreeNode[] } = $props();
@@ -32,10 +32,13 @@
 </script>
 
 <div class="h-full p-4">
-	<a href="/" class="mb-2 flex items-center gap-2"> <Inbox size={20} /> All Feeds</a>
-	<a class="mb-4 inline-flex items-center gap-2" href={resolve('/read-later')}
-		><Bookmark size={20} /> Read Later
-	</a>
+	<a href="/" class="mb-2 flex items-center gap-2"><Inbox size={20} />All Feeds</a>
+
+	<a
+		class="mb-4 inline-flex items-center gap-2"
+		href={resolve('read-later')}
+	><Bookmark size={20} />Read Later</a>
+
 	<Button
 		variant="secondary"
 		href="/feeds/manage"
@@ -52,14 +55,15 @@
 				>
 					<ChevronUp size={16} class="transition-transform group-data-[state=closed]:rotate-180" />
 				</Collapsible.Trigger>
-				<Button variant="ghost" size="icon" onclick={() => (addingFolder = true)}>
-					<Plus />
-				</Button>
+
+				<Button
+					variant="ghost"
+					size="icon"
+					onclick={() => addingFolder = true}
+				><Plus /></Button>
 			</div>
 			{#if addingFolder}
-				<div class="mb-2">
-					<AddFolder onBlur={() => (addingFolder = false)} />
-				</div>
+				<div class="mb-2"><AddFolder onBlur={() => addingFolder = false} /></div>
 			{/if}
 
 			<Collapsible.Content
@@ -68,9 +72,9 @@
 			>
 				{#each folderNodes as node (node.id)}
 					<FolderTree
-						{node}
+						node={node}
 						onFolderToggle={onToggle}
-						{onItemClick}
+						onItemClick={onItemClick}
 						openFolders={folderTreeState.openFolders}
 					/>
 				{/each}

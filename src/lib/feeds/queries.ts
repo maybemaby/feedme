@@ -11,7 +11,7 @@ import {
 	type SelectFeed
 } from '../server/db/sqlite-schema';
 import { and, count, desc, eq, getTableColumns, inArray, like, or, sql } from 'drizzle-orm';
-import type { FindFeedItemsParams } from '$lib/schema';
+import type { FindFeedItemsParams } from '#lib/schema.js';
 
 type ReadLaterItem = FeedItem & {
 	feedName: string;

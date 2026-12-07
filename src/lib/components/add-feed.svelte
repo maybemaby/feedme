@@ -1,12 +1,12 @@
 <script lang="ts">
-	import FormGroup from '$lib/components/form-group.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
+	import FormGroup from '#lib/components/form-group.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
 
 	import EditFeed from '../../routes/(main)/feeds/manage/[slug]/edit-feed.svelte';
 	import { resolve } from '$app/paths';
-	import { addFeed } from '$lib/feeds/feeds.remote';
+	import { addFeed } from '#lib/feeds/feeds.remote.js';
 	import { invalidateAll } from '$app/navigation';
 </script>
 
@@ -20,9 +20,9 @@
 	{#if addFeed.result}
 		<div>
 			<p class="mb-4 text-lg">New Feed Added:</p>
-			<a href={resolve(`/feeds/view/${addFeed.result.feed.slug}`)}>
-				<p>{addFeed.result.feed.name}</p>
-			</a>
+			<a
+				href={resolve(`feeds/view/${addFeed.result.feed.slug}`)}
+			><p>{addFeed.result.feed.name}</p></a>
 
 			<div class="my-4">
 				<EditFeed

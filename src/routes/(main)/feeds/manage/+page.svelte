@@ -1,8 +1,8 @@
 <script lang="ts">
-	import * as Table from '$lib/components/ui/table/index';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import * as Table from '#lib/components/ui/table/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import Download from '@lucide/svelte/icons/download';
-	import { getUserFeeds } from '$lib/feeds/feeds.remote';
+	import { getUserFeeds } from '#lib/feeds/feeds.remote.js';
 
 	let feeds = await getUserFeeds();
 </script>

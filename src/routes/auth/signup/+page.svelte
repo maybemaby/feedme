@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SignupForm from '$lib/components/signup-form.svelte';
+	import SignupForm from '#lib/components/signup-form.svelte';
 	import RSS from '@lucide/svelte/icons/rss';
 </script>
 
