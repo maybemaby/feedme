@@ -14,7 +14,7 @@ const addFeedSchema = z.object({
 
 export const POST: RequestHandler = async (event) => {
 	if (!event.locals.session) {
-		return json({ message: 'Unauthorized' }, { status: 401 });
+		return Response.json({ message: 'Unauthorized' }, { status: 401 });
 	}
 
 	const data = await event.request.json();
@@ -22,19 +22,19 @@ export const POST: RequestHandler = async (event) => {
 	const res = await addFeedSchema.safeParseAsync(data);
 
 	if (!res.success) {
-		return json({ errors: flattenError(res.error) }, { status: 400 });
+		return Response.json({ errors: flattenError(res.error) }, { status: 400 });
 	}
 
 	const contentRes = await getFeedContent(res.data.url);
 
 	if (contentRes.isErr()) {
-		return json({ message: contentRes.error.message }, { status: 500 });
+		return Response.json({ message: contentRes.error.message }, { status: 500 });
 	}
 
 	const parseRes = parseFeedContent(contentRes.value);
 
 	if (parseRes.isErr()) {
-		return json({ message: parseRes.error.message }, { status: 500 });
+		return Response.json({ message: parseRes.error.message }, { status: 500 });
 	}
 
 	const sourceName = parseRes.value[0].sourceName;
@@ -70,7 +70,7 @@ export const POST: RequestHandler = async (event) => {
 
 	await event.locals.services.feedService.upsertFeedItems(upsertData);
 
-	return json({ feed: insertedFeed });
+	return Response.json({ feed: insertedFeed });
 };
 
 export type PostFeedResponse = {
@@ -92,5 +92,5 @@ export const GET: RequestHandler = async ({ locals }) => {
 
 	const feedsList = await getDb().select().from(feeds).where(eq(feeds.userId, userId));
 
-	return json({ feeds: feedsList });
+	return Response.json({ feeds: feedsList });
 };

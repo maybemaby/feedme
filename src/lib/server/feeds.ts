@@ -30,10 +30,10 @@ export function parseFeedContent(feedContent: string) {
 		const { format, feed } = parseFeed(feedContent);
 
 		if (format === 'rss') {
-			const transformRes = transformRss(feed as RssFeed<Date>);
+			const transformRes = transformRss(feed as RssFeed.Feed<Date>);
 			return transformRes;
 		} else if (format === 'atom') {
-			const transformRes = transformAtom(feed as AtomFeed<string>);
+			const transformRes = transformAtom(feed as AtomFeed.Feed<string>);
 			return transformRes;
 		} else {
 			return err({ message: `Unsupported feed format: ${format}` });
@@ -43,7 +43,7 @@ export function parseFeedContent(feedContent: string) {
 	}
 }
 
-function transformRss(feed: RssFeed<Date>) {
+function transformRss(feed: RssFeed.Feed<Date>) {
 	if (!feed.items) {
 		return err({ message: 'No items in feed' });
 	}
@@ -71,7 +71,7 @@ function transformRss(feed: RssFeed<Date>) {
 	);
 }
 
-export function transformAtom(feed: AtomFeed<string>) {
+export function transformAtom(feed: AtomFeed.Feed<string>) {
 	if (!feed.entries) {
 		return err({ message: 'No items in feed' });
 	}
@@ -80,8 +80,8 @@ export function transformAtom(feed: AtomFeed<string>) {
 		feed.entries.map((item) => {
 			const publishField = item.updated || item.published;
 			return {
-				title: item.title,
-				sourceName: feed.title,
+				title: item.title?.value,
+				sourceName: feed.title?.value,
 				url: item.links?.[0]?.href || item.id,
 				description: item.content || item.summary,
 				image: item.media?.thumbnails?.[0]?.url,

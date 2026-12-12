@@ -43,8 +43,8 @@ const handleServices: Handle = async ({ event, resolve }) => {
 	return resolve(event);
 };
 
-export const handleError: HandleServerError = async ({ error, event, status, message }) => {
-	event.locals.logger.error({ error, message, status }, 'Unhandled error in SvelteKit');
+export const handleError: HandleServerError = async ({ error, event }) => {
+	event.locals.logger.error({ error }, 'Unhandled error in SvelteKit');
 };
 
 export const handle = sequence(handleServices, vital, betterAuth, sessionHandle);

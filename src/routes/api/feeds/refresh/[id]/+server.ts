@@ -8,12 +8,12 @@ export const POST: RequestHandler = async (event) => {
 
 	if (feed.isErr()) {
 		event.locals.logger.error({ err: feed.error }, 'Error fetching feed for refresh');
-		return new Response(feed.error.message, { status: 500 });
+		return Response.json({ message: 'Error fetching feed for refresh' }, { status: 500 });
 	}
 
 	if (!feed.value) {
 		event.locals.logger.warn({ feedId: id }, 'Feed not found for refresh');
-		return new Response('Feed not found', { status: 404 });
+		return Response.json({ message: 'Feed not found' }, { status: 404 });
 	}
 
 	const res = await refreshFeed(

@@ -10,7 +10,7 @@ import type { OKResult } from '#lib/utils.js';
 export const POST: RequestHandler = async (event) => {
 	const userId = event.locals.session?.user.id;
 	if (!userId) {
-		return json({ message: 'Unauthorized' }, { status: 401 });
+		return Response.json({ message: 'Unauthorized' }, { status: 401 });
 	}
 
 	const feedsRes = await getDb()
@@ -34,7 +34,7 @@ export const POST: RequestHandler = async (event) => {
 	);
 
 	if (feedsRes.length === 0) {
-		return json({ message: 'No feeds to refresh' });
+		return Response.json({ message: 'No feeds to refresh' }, { status: 200 });
 	}
 
 	const contentRes = await Promise.all(
@@ -127,7 +127,7 @@ export const POST: RequestHandler = async (event) => {
 		failedFeeds.push(failedContent.feed.name);
 	}
 
-	return json({ refreshed: parseResults, failedFeeds });
+	return Response.json({ refreshed: parseResults, failedFeeds });
 };
 
 export const GET: RequestHandler = async () => {
@@ -143,5 +143,5 @@ export const GET: RequestHandler = async () => {
 			)
 		);
 
-	return json({ feedIds: feedsList.map((f) => f.id) });
+	return Response.json({ feedIds: feedsList.map((f) => f.id) });
 };
