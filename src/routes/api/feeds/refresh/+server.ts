@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getDb } from '#lib/server/db/db.js';
 import { feeds } from '#lib/server/db/sqlite-schema.js';

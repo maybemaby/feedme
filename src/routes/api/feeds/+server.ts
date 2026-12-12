@@ -1,6 +1,5 @@
 import { flattenError, z } from 'zod';
 import type { RequestHandler } from './$types';
-import { json } from '@sveltejs/kit';
 import { getFeedContent, parseFeedContent } from '#lib/server/feeds.js';
 import { getDb } from '#lib/server/db/db.js';
 import { feeds, type InsertFeedItem } from '#lib/server/db/sqlite-schema.js';
@@ -87,7 +86,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 	const userId = locals.session?.user.id;
 
 	if (!userId) {
-		return json({ message: 'Unauthorized' }, { status: 401 });
+		return Response.json({ message: 'Unauthorized' }, { status: 401 });
 	}
 
 	const feedsList = await getDb().select().from(feeds).where(eq(feeds.userId, userId));

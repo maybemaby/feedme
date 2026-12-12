@@ -55,8 +55,8 @@ func HandleStartRefreshTask(ctx context.Context, task StartRefreshTask) error {
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		slog.Default().Error("Unexpected status code", slog.Int("status_code", resp.StatusCode))
-		return fmt.Errorf("unexpected status code: %d", resp.StatusCode)
+		slog.Default().Error("Unexpected status code while fetching feeds to refresh", slog.Int("status_code", resp.StatusCode))
+		return fmt.Errorf("unexpected status code while fetching feeds to refresh: %d", resp.StatusCode)
 	}
 
 	var refreshResponse RefreshResponse
@@ -123,15 +123,15 @@ func HandleRefreshFeedTask(ctx context.Context, task RefreshFeedTask) error {
 	resp, err := client.Do(req)
 
 	if err != nil {
-		slog.Default().Error("Error making request to refresh feed", slog.String("error", err.Error()))
+		slog.Default().Error("Error making request to refresh feed", slog.String("error", err.Error()), slog.String("feed_id", task.FeedID))
 		return err
 	}
 
 	defer resp.Body.Close()
 
 	if resp.StatusCode >= 300 {
-		slog.Default().Error("Unexpected status code", slog.Int("status_code", resp.StatusCode))
-		return fmt.Errorf("unexpected status code: %d", resp.StatusCode)
+		slog.Default().Error("Unexpected status code while refreshing feed", slog.Int("status_code", resp.StatusCode), slog.String("feed_id", task.FeedID))
+		return fmt.Errorf("unexpected status code while refreshing feed: %d", resp.StatusCode)
 	}
 
 	fmt.Printf("Feed %s refreshed successfully\n", task.FeedID)

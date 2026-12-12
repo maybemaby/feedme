@@ -1,0 +1,8 @@
+[env]
+_.file = ".env"
+
+[tasks.dev]
+run = "air"
+
+[tasks.build]
+run = "go build -o jobs-server"
